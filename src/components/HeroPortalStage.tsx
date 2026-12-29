@@ -8,6 +8,10 @@ import { useOrderSlip } from '../context/OrderSlipContext';
 
 gsap.registerPlugin(ScrollTrigger);
 
+// Dark-lit, warm amber studio editorial hero photograph (Arya's Signature Belgian Chocolate Shake)
+const HERO_PORTAL_IMAGE =
+  'https://images.unsplash.com/photo-1577805947697-89e18249d767?auto=format&fit=crop&w=1600&q=85';
+
 interface HeroPortalStageProps {
   onJumpToCategory: (categoryId: CategoryId) => void;
 }
@@ -110,7 +114,7 @@ export const HeroPortalStage: React.FC<HeroPortalStageProps> = ({ onJumpToCatego
       if (!portal || !portalScale || !topText || !bottomText || !scrim || !stage) return;
 
       gsap.set(portal, { clipPath: initialClip });
-      gsap.set(portalScale, { scale: 1.12 });
+      gsap.set(portalScale, { scale: 1.08, transformOrigin: 'center center' });
       gsap.set(topText, { yPercent: 0, opacity: 1 });
       gsap.set(bottomText, { yPercent: 0, opacity: 1 });
       gsap.set(scrim, { opacity: 0 });
@@ -180,11 +184,11 @@ export const HeroPortalStage: React.FC<HeroPortalStageProps> = ({ onJumpToCatego
     };
 
     mm.add('(min-width: 768px) and (prefers-reduced-motion: no-preference)', () => {
-      buildPinnedTimeline('inset(23% 31% 23% 31% round 14px)', '+=220%');
+      buildPinnedTimeline('inset(16% 24% 16% 24% round 16px)', '+=220%');
     });
 
     mm.add('(max-width: 767px) and (prefers-reduced-motion: no-preference)', () => {
-      buildPinnedTimeline('inset(27% 10% 27% 10% round 12px)', '+=160%');
+      buildPinnedTimeline('inset(18% 8% 18% 8% round 14px)', '+=160%');
     });
 
     return () => mm.revert();
@@ -200,13 +204,20 @@ export const HeroPortalStage: React.FC<HeroPortalStageProps> = ({ onJumpToCatego
         isReducedMotion ? 'min-h-[100svh] py-20' : 'h-[100svh]'
       }`}
     >
-      {/* Layer 1: Expanding Full-Bleed Portal Backdrop */}
+      {/* Layer 1: Expanding Full-Bleed Portal Backdrop (perfectly centered via symmetrical inset) */}
       <div
         ref={portalRef}
-        className="absolute inset-0 will-change-[clip-path] overflow-hidden bg-espresso"
-        style={{ clipPath: isReducedMotion ? 'inset(0% 0% 0% 0%)' : 'inset(23% 31% 23% 31% round 14px)' }}
+        className="absolute inset-0 left-0 top-0 w-full h-full will-change-[clip-path] overflow-hidden bg-charcoal"
+        style={{
+          clipPath: isReducedMotion
+            ? 'inset(0% 0% 0% 0% round 0px)'
+            : 'inset(16% 24% 16% 24% round 16px)',
+        }}
       >
-        <div ref={portalScaleRef} className="w-full h-full relative will-change-transform">
+        <div
+          ref={portalScaleRef}
+          className="w-full h-full relative will-change-transform origin-center"
+        >
           {SIGNATURE_CHAPTERS.map((chapter, idx) => (
             <div
               key={chapter.id}
@@ -216,40 +227,61 @@ export const HeroPortalStage: React.FC<HeroPortalStageProps> = ({ onJumpToCatego
               className="absolute inset-0 w-full h-full will-change-[clip-path]"
             >
               <img
-                src={chapter.image}
-                alt={chapter.imageAlt}
+                src={idx === 0 ? HERO_PORTAL_IMAGE : chapter.image}
+                alt={idx === 0 ? "Arya's Signature Belgian Chocolate Shake in warm studio light" : chapter.imageAlt}
                 fetchPriority={idx === 0 ? 'high' : 'auto'}
                 decoding="async"
-                className="w-full h-full object-cover will-change-transform"
+                className="w-full h-full object-cover object-center will-change-transform"
               />
             </div>
           ))}
         </div>
+
+        {/* Subtle vertical dark vignette directly on the hero portal image */}
+        <div
+          className="absolute inset-0 pointer-events-none z-10"
+          style={{
+            background:
+              'linear-gradient(180deg, rgba(17,12,10,0.45) 0%, rgba(17,12,10,0.12) 45%, rgba(17,12,10,0.65) 100%)',
+          }}
+        />
       </div>
 
-      {/* Layer 2: Hero Framing Typography (Strictly outside portal bounds — zero overlap) */}
+      {/* Layer 2: Hero Framing Typography (Clean spacing & soft contrast shadow) */}
       {!isReducedMotion && (
         <>
           <div
             ref={topTextRef}
-            className="absolute top-[78px] sm:top-[88px] inset-x-0 px-4 text-center z-20 pointer-events-none will-change-transform"
+            className="absolute top-[78px] sm:top-[84px] inset-x-0 px-4 text-center z-20 pointer-events-none will-change-transform"
           >
             <p className="font-mono text-[10px] sm:text-[11px] font-medium tracking-[0.26em] uppercase text-gold mb-2">
               100% Pure Veg • High Tension Double Rd, Mysuru
             </p>
-            <h1 className="font-display font-bold uppercase tracking-[-0.04em] leading-[0.88] text-[clamp(2rem,6.5vw,6.2rem)] text-parchment">
+            <h1
+              className="font-display font-bold uppercase tracking-[-0.02em] leading-[0.9] text-[clamp(2rem,6.2vw,5.8rem)] text-parchment"
+              style={{
+                wordSpacing: '0.12em',
+                textShadow: '0 4px 28px rgba(17,12,10,0.72), 0 1px 4px rgba(17,12,10,0.9)',
+              }}
+            >
               Mumbai Street Soul.
             </h1>
           </div>
 
           <div
             ref={bottomTextRef}
-            className="absolute bottom-5 sm:bottom-8 inset-x-0 px-4 text-center z-20 pointer-events-none will-change-transform"
+            className="absolute bottom-5 sm:bottom-6 inset-x-0 px-4 text-center z-20 pointer-events-none will-change-transform"
           >
-            <p className="font-display italic font-bold uppercase tracking-[-0.04em] leading-[0.9] text-[clamp(2rem,6.5vw,6.2rem)] text-gold">
+            <p
+              className="font-display italic font-bold uppercase tracking-[-0.02em] leading-[0.92] text-[clamp(2rem,6.2vw,5.8rem)] text-gold"
+              style={{
+                wordSpacing: '0.12em',
+                textShadow: '0 4px 28px rgba(17,12,10,0.78), 0 1px 4px rgba(17,12,10,0.92)',
+              }}
+            >
               Mysuru Coffee Heart.
             </p>
-            <p className="font-mono text-[10px] sm:text-[11px] tracking-[0.26em] uppercase text-parchment/75 mt-3 inline-flex items-center gap-2">
+            <p className="font-mono text-[10px] sm:text-[11px] tracking-[0.26em] uppercase text-parchment/80 mt-2.5 inline-flex items-center gap-2">
               <span>Scroll to enter the kitchen</span>
               <ArrowDown className="w-3.5 h-3.5 text-gold" />
             </p>
