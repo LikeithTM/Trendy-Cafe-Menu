@@ -1,0 +1,98 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --color-charcoal: #110c0a;
+    --color-espresso: #18110e;
+    --color-parchment: #f5efe6;
+    --color-burgundy: #5b2328;
+    --color-terracotta: #b84a39;
+    --color-gold: #e5a93b;
+    --color-veg: #2e7d4f;
+  }
+
+  html {
+    background-color: var(--color-charcoal);
+    color: var(--color-espresso);
+    font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+    scroll-behavior: auto;
+  }
+
+  body {
+    overflow-x: hidden;
+    background-color: var(--color-charcoal);
+  }
+}
+
+/* Editorial scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #110c0a;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #5b2328;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #e5a93b;
+}
+
+/* Utility classes */
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Pure Veg square-dot icon */
+.veg-mark {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 13px;
+  height: 13px;
+  border: 1.5px solid #2e7d4f;
+  border-radius: 2px;
+  background-color: #f5efe6;
+  flex-shrink: 0;
+}
+
+.veg-mark::before {
+  content: '';
+  width: 5px;
+  height: 5px;
+  border-radius: 9999px;
+  background-color: #2e7d4f;
+}
+
+/* Lenis smooth scroll base rules */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+
+.lenis.lenis-stopped {
+  overflow: hidden;
+}
